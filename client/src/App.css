@@ -1,0 +1,4 @@
+/* App-level styles - minimal, just ensuring full height */
+#root {
+  min-height: 100vh;
+}

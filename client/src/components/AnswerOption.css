@@ -1,0 +1,123 @@
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.answer-option:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.answer-option:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.answer-option--selected {
+    background: linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.3), rgba(var(--color-secondary-rgb), 0.3));
+    border-color: var(--color-primary);
+}
+
+.answer-option--disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.answer-option--correct {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(52, 211, 153, 0.3));
+    border-color: var(--color-success);
+    animation: correctPulse 0.5s ease;
+}
+
+.answer-option--incorrect {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(248, 113, 113, 0.3));
+    border-color: var(--color-danger);
+    animation: shake 0.5s ease;
+}
+
+@keyframes correctPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.answer-option__letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-weight: 700;
+    color: var(--color-text);
+    flex-shrink: 0;
+}
+
+.answer-option--selected .answer-option__letter {
+    background: var(--color-primary);
+    color: white;
+}
+
+.answer-option--correct .answer-option__letter {
+    background: var(--color-success);
+    color: white;
+}
+
+.answer-option--incorrect .answer-option__letter {
+    background: var(--color-danger);
+    color: white;
+}
+
+.answer-option__text {
+    flex: 1;
+    font-size: 1rem;
+    color: var(--color-text);
+    line-height: 1.4;
+}
+
+.answer-option__icon {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.answer-option--correct .answer-option__icon {
+    color: var(--color-success);
+}
+
+.answer-option--incorrect .answer-option__icon {
+    color: var(--color-danger);
+}

@@ -1,0 +1,68 @@
+.timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.timer__circle {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+.timer__circle svg {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+}
+
+.timer__track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 8;
+}
+
+.timer__progress {
+    fill: none;
+    stroke: var(--color-success);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    transition: stroke-dashoffset 0.1s linear, stroke 0.3s ease;
+}
+
+.timer--low .timer__progress {
+    stroke: var(--color-warning);
+}
+
+.timer--critical .timer__progress {
+    stroke: var(--color-danger);
+    animation: pulse 0.5s ease-in-out infinite;
+}
+
+.timer__value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.timer--critical .timer__value {
+    animation: pulse 0.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
